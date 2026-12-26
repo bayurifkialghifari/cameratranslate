@@ -4,6 +4,16 @@ All notable changes to **CameraTranslate** (`com.karuhundeveloper.cameratranslat
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] - 2026-12-26
+
+### Fixed
+- **Live Camera overlay alignment, noise filtering & anti-flip-flop (from real Xiaomi video):**
+  - Added pure-Kotlin `CoordMapper.mapFillCenter` matching CameraX `PreviewView.ScaleType.FILL_CENTER` so overlay boxes align directly over the real speech bubbles on tall portrait screens (eliminates leftward offset).
+  - Added `TextCleaner.matchesSourceOrConvertible` so non-target UI clutter (`Reddit`, `Share`, `Save`, dates, browser tabs) is skipped when scanning `JA`/`KO`/`ZH`/`HI` — drastically cuts latency (from ~23 boxes / 700–999 ms down to only real dialogue + prices!).
+  - Reordered vertical CJK `block.lines` right-to-left inside `MlKitOcrEngine` and widened `VerticalTextGrouper` column clustering so manga bubbles read coherently instead of splitting into scrambled strips.
+  - Expanded narrow vertical manga bubble cards to a readable horizontal minimum width (`CoordMapper.expandForHorizontalText`) so translated English never wraps into 1-letter vertical columns.
+  - `IoUTracker` now locks existing translations across minor 1–2 char OCR/punctuation jitter (`similarity >= 0.72`), requires 2-frame confirmation before switching text, preserves `displayText` + `conversions` on missed-frame holds, and uses a `0.008` box deadzone + `320 ms` analyzer cadence.
+
 ## [0.1.2] - 2026-12-26
 
 ### Fixed

@@ -10,6 +10,7 @@ import android.text.TextPaint
 import android.view.MotionEvent
 import android.view.View
 import com.karuhundeveloper.cameratranslate.R
+import com.karuhundeveloper.cameratranslate.engine.CoordMapper
 import com.karuhundeveloper.cameratranslate.engine.FontFitSolver
 import com.karuhundeveloper.cameratranslate.engine.TrackedBlock
 
@@ -166,15 +167,25 @@ class FloatingOverlayView(
 
         val padX = 4f * density
         val padY = 2.5f * density
+        val minReadableW = 128f * density
         val radius = 7f * density
 
         for (block in blocks) {
-            rect.set(
-                (block.box.left * w - padX).coerceAtLeast(0f),
-                (block.box.top * h - padY).coerceAtLeast(0f),
-                (block.box.right * w + padX).coerceAtMost(w),
-                (block.box.bottom * h + padY).coerceAtMost(h),
+            val expanded = CoordMapper.expandForHorizontalText(
+                rect = CoordMapper.ViewRect(
+                    block.box.left * w,
+                    block.box.top * h,
+                    block.box.right * w,
+                    block.box.bottom * h,
+                ),
+                isVerticalSource = block.isVertical,
+                minReadableWidthPx = minReadableW,
+                viewW = w,
+                viewH = h,
+                padX = padX,
+                padY = padY,
             )
+            rect.set(expanded.left, expanded.top, expanded.right, expanded.bottom)
             if (rect.width() < 8f * density || rect.height() < 8f * density) continue
 
             val isSelected = selectedBlock?.id == block.id

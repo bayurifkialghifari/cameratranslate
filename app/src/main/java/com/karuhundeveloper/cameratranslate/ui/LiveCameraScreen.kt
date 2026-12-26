@@ -75,6 +75,7 @@ import com.karuhundeveloper.cameratranslate.camera.GyroStabilizer
 import com.karuhundeveloper.cameratranslate.camera.LiveFrameAnalyzer
 import com.karuhundeveloper.cameratranslate.core.AppState
 import com.karuhundeveloper.cameratranslate.core.UiState
+import com.karuhundeveloper.cameratranslate.engine.CoordMapper
 import com.karuhundeveloper.cameratranslate.engine.FontFitSolver
 import com.karuhundeveloper.cameratranslate.engine.ScanMode
 import com.karuhundeveloper.cameratranslate.engine.TrackedBlock
@@ -266,22 +267,40 @@ fun LiveCameraScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
-        // Anti-flicker AR Inpainting Overlay Canvas
+        // Anti-flicker AR Inpainting Overlay Canvas with exact FILL_CENTER coordinate mapping
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(uiState.liveBlocks, gyroDx, gyroDy) {
+                .pointerInput(uiState.liveBlocks, uiState.metrics, gyroDx, gyroDy) {
                     detectTapGestures { tap ->
                         val w = size.width.toFloat()
                         val h = size.height.toFloat()
-                        val ox = gyroDx * w
-                        val oy = gyroDy * h
+                        val ox = if (uiState.isFrozen) 0f else gyroDx * w
+                        val oy = if (uiState.isFrozen) 0f else gyroDy * h
+                        val minReadableW = 132.dp.toPx()
                         val hit = uiState.liveBlocks.lastOrNull { b ->
-                            val l = b.box.left * w + ox - 12f
-                            val t = b.box.top * h + oy - 12f
-                            val r = b.box.right * w + ox + 12f
-                            val bt = b.box.bottom * h + oy + 12f
-                            tap.x in l..r && tap.y in t..bt
+                            val mapped = CoordMapper.mapFillCenter(
+                                box = b.box,
+                                imageW = uiState.metrics.imageWidth,
+                                imageH = uiState.metrics.imageHeight,
+                                viewW = w,
+                                viewH = h,
+                            )
+                            val expanded = CoordMapper.expandForHorizontalText(
+                                rect = CoordMapper.ViewRect(
+                                    mapped.left + ox,
+                                    mapped.top + oy,
+                                    mapped.right + ox,
+                                    mapped.bottom + oy,
+                                ),
+                                isVerticalSource = b.isVertical,
+                                minReadableWidthPx = minReadableW,
+                                viewW = w,
+                                viewH = h,
+                                padX = 10f,
+                                padY = 8f,
+                            )
+                            tap.x in expanded.left..expanded.right && tap.y in expanded.top..expanded.bottom
                         }
                         if (hit != null) {
                             onInspectBlock(hit)
@@ -293,16 +312,39 @@ fun LiveCameraScreen(
             val h = size.height
             val ox = if (uiState.isFrozen) 0f else gyroDx * w
             val oy = if (uiState.isFrozen) 0f else gyroDy * h
-            val pad = 6f
+            val padX = 8f
+            val padY = 6f
+            val minReadableW = 132.dp.toPx()
 
             for (block in uiState.liveBlocks) {
-                val left = (block.box.left * w + ox - pad).coerceAtLeast(0f)
-                val top = (block.box.top * h + oy - pad).coerceAtLeast(0f)
-                val right = (block.box.right * w + ox + pad).coerceAtMost(w)
-                val bottom = (block.box.bottom * h + oy + pad).coerceAtMost(h)
-                val bw = right - left
-                val bh = bottom - top
-                if (bw < 10f || bh < 10f) continue
+                val mapped = CoordMapper.mapFillCenter(
+                    box = block.box,
+                    imageW = uiState.metrics.imageWidth,
+                    imageH = uiState.metrics.imageHeight,
+                    viewW = w,
+                    viewH = h,
+                )
+                val rect = CoordMapper.expandForHorizontalText(
+                    rect = CoordMapper.ViewRect(
+                        mapped.left + ox,
+                        mapped.top + oy,
+                        mapped.right + ox,
+                        mapped.bottom + oy,
+                    ),
+                    isVerticalSource = block.isVertical,
+                    minReadableWidthPx = minReadableW,
+                    viewW = w,
+                    viewH = h,
+                    padX = padX,
+                    padY = padY,
+                )
+                val left = rect.left
+                val top = rect.top
+                val right = rect.right
+                val bottom = rect.bottom
+                val bw = rect.width
+                val bh = rect.height
+                if (bw < 14f || bh < 14f) continue
 
                 val fillColor = if (uiState.inpaintEnabled) {
                     Color(block.bgArgb)
@@ -313,38 +355,40 @@ fun LiveCameraScreen(
                 val borderColor = if (block.conversions.isNotEmpty()) {
                     Color(0xFFC8F135)
                 } else {
-                    Color(0xCCFFFFFF)
+                    Color(0x99FFFFFF)
                 }
 
                 drawRoundRect(
                     color = fillColor,
                     topLeft = Offset(left, top),
                     size = Size(bw, bh),
-                    cornerRadius = CornerRadius(12f, 12f),
+                    cornerRadius = CornerRadius(14f, 14f),
                 )
                 drawRoundRect(
                     color = borderColor,
                     topLeft = Offset(left, top),
                     size = Size(bw, bh),
-                    cornerRadius = CornerRadius(12f, 12f),
-                    style = Stroke(width = if (block.conversions.isNotEmpty()) 3f else 1.8f),
+                    cornerRadius = CornerRadius(14f, 14f),
+                    style = Stroke(width = if (block.conversions.isNotEmpty()) 3f else 1.5f),
                 )
 
                 val fit = FontFitSolver.fit(
                     text = block.displayText,
-                    boxWidthPx = (bw - 12f).coerceAtLeast(12f),
-                    boxHeightPx = (bh - 8f).coerceAtLeast(12f),
-                    minFontPx = 18f,
-                    maxFontPx = 56f,
+                    boxWidthPx = (bw - 18f).coerceAtLeast(18f),
+                    boxHeightPx = (bh - 12f).coerceAtLeast(18f),
+                    minFontPx = 22f,
+                    maxFontPx = 54f,
                 )
                 textPaint.color = inkArgb
                 textPaint.textSize = fit.fontSizePx
-                val centerX = (left + right) * 0.5f
+                val alignLeft = fit.lines.size >= 3
+                textPaint.textAlign = if (alignLeft) Paint.Align.LEFT else Paint.Align.CENTER
+                val anchorX = if (alignLeft) left + 10f else (left + right) * 0.5f
                 val totalH = fit.lines.size * fit.lineHeightPx
                 var y = (top + bottom) * 0.5f - totalH * 0.5f + fit.fontSizePx * 0.85f
                 val canvas = drawContext.canvas.nativeCanvas
                 for (line in fit.lines) {
-                    canvas.drawText(line, centerX, y, textPaint)
+                    canvas.drawText(line, anchorX, y, textPaint)
                     y += fit.lineHeightPx
                 }
             }
