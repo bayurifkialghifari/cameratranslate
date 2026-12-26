@@ -120,4 +120,62 @@ class IoUTrackerTest {
         val (_, stale3) = tracker.match(emptyList())
         assertTrue(stale3.isEmpty())
     }
+
+    @Test
+    fun `prevents small nested fragment from spawning duplicate box over big bubble`() {
+        val tracker = IoUTracker()
+        val bigBox = NormRect(0.60f, 0.20f, 0.85f, 0.55f)
+        tracker.commit(
+            listOf(
+                TrackedBlock(
+                    id = 10L,
+                    text = "うむ ま 当時はそれこそ蛮族みたいな",
+                    translatedText = "Well, at that time they were like barbarians",
+                    displayText = "Well, at that time they were like barbarians",
+                    box = bigBox,
+                    bgArgb = 0xFFFFFFFF.toInt(),
+                    inkArgb = 0xFF111318.toInt(),
+                    isTranslated = true,
+                    isVertical = true,
+                    conversions = emptyList(),
+                ),
+            ),
+        )
+
+        val tinySubBox = NormRect(0.66f, 0.26f, 0.72f, 0.44f)
+        val (matches, stale) = tracker.match(listOf(OcrBlock("蛮族", tinySubBox, isVertical = true)))
+        assertEquals(1, matches.size)
+        assertTrue(stale.isEmpty())
+        assertEquals(10L, matches[0].id)
+        assertEquals(bigBox, matches[0].smoothedBox)
+        assertEquals("Well, at that time they were like barbarians", matches[0].reuseDisplayText)
+    }
+
+    @Test
+    fun `suppresses overlapping stale track when larger active box takes over`() {
+        val tracker = IoUTracker()
+        val smallOld = NormRect(0.20f, 0.30f, 0.30f, 0.45f)
+        tracker.commit(
+            listOf(
+                TrackedBlock(1L, "ワシ", "I", "I", smallOld, 0, 0, true, true, emptyList()),
+            ),
+        )
+
+        val bigNew = NormRect(0.18f, 0.25f, 0.40f, 0.55f)
+        val (matches, stale) = tracker.match(listOf(OcrBlock("ワシもよく乱暴されたものじゃ", bigNew, isVertical = true)))
+        assertEquals(1, matches.size)
+        assertTrue("Stale track overlapping active box must be dropped", stale.isEmpty())
+    }
+
+    @Test
+    fun `suppresses duplicate nested ocr boxes within same frame`() {
+        val big = OcrBlock("Full speech bubble text", NormRect(0.10f, 0.10f, 0.40f, 0.40f))
+        val inner = OcrBlock("bubble", NormRect(0.15f, 0.18f, 0.28f, 0.26f))
+        val separate = OcrBlock("Other bubble", NormRect(0.60f, 0.50f, 0.85f, 0.70f))
+
+        val clean = IoUTracker.suppressOverlaps(listOf(inner, big, separate))
+        assertEquals(2, clean.size)
+        assertTrue(clean.any { it.text == "Full speech bubble text" })
+        assertTrue(clean.any { it.text == "Other bubble" })
+    }
 }

@@ -35,6 +35,19 @@ data class NormRect(
         return if (union <= 1e-6f) 0f else (intersection / union).coerceIn(0f, 1f)
     }
 
+    /** Intersection divided by the smaller box's area (catches small fragments inside big bubbles). */
+    fun ioMin(other: NormRect): Float {
+        val il = maxOf(left, other.left)
+        val it = maxOf(top, other.top)
+        val ir = minOf(right, other.right)
+        val ib = minOf(bottom, other.bottom)
+        val iw = (ir - il).coerceAtLeast(0f)
+        val ih = (ib - it).coerceAtLeast(0f)
+        val intersection = iw * ih
+        val minArea = minOf(area, other.area)
+        return if (minArea <= 1e-6f) 0f else (intersection / minArea).coerceIn(0f, 1f)
+    }
+
     fun union(other: NormRect): NormRect = NormRect(
         left = minOf(left, other.left),
         top = minOf(top, other.top),

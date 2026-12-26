@@ -200,7 +200,11 @@ class TranslationPipeline(
 
         if (reuseTracker) {
             finalized.addAll(stale)
-            tracker.commit(finalized, pendingById)
+        }
+        // Final overlap guard guarantees no two translated cards ever stack on top of each other.
+        val deduped = IoUTracker.suppressTrackedOverlaps(finalized)
+        if (reuseTracker) {
+            tracker.commit(deduped, pendingById)
         }
 
         val trMs = SystemClock.elapsedRealtime() - trStart
@@ -213,12 +217,12 @@ class TranslationPipeline(
         }
         lastTickWallMs = totalStart
 
-        return finalized to FrameMetrics(
+        return deduped to FrameMetrics(
             lastOcrMs = ocrMs,
             lastTranslateMs = trMs,
             lastTotalMs = totalMs,
             analyzerHz = hz,
-            trackedCount = finalized.size,
+            trackedCount = deduped.size,
             cacheHits = cacheHits,
             modelReady = pairReady,
             imageWidth = frame.width,

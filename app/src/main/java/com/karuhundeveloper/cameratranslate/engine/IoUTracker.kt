@@ -5,20 +5,12 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Pure-Kotlin IoU bounding-box tracker that prevents AR overlay flicker AND stops live
- * translations from flip-flopping on minor 1–2 char OCR jitter.
- *
- * Key stabilization mechanisms:
- * - Fuzzy text lock: if incoming OCR is >= [lockSimilarity] similar to the tracked text
- *   (ignoring whitespace & punctuation), reuse the locked translation instead of re-running NMT.
- * - Confirmation hysteresis: genuinely different text on an existing box must appear for
- *   [switchConfirmFrames] consecutive ticks before replacing the displayed translation.
- * - Full state retention on missed frames: preserves `displayText` and `conversions` so
- *   converted prices (e.g. `Rp126.000`) never blink back to `¥1,200` during brief blur.
- * - Box deadzone + EMA smoothing: suppresses sub-pixel wobble so wrapped lines stay still.
+ * Pure-Kotlin IoU + containment bounding-box tracker that prevents AR overlay flicker,
+ * stops stacked duplicate sub-boxes, and locks translations across minor OCR jitter.
  */
 class IoUTracker(
     private val matchThreshold: Float = 0.30f,
+    private val containmentThreshold: Float = 0.55f,
     private val boxAlpha: Float = 0.38f,
     private val maxMissedFrames: Int = 3,
     private val lockSimilarity: Float = 0.72f,
@@ -63,18 +55,26 @@ class IoUTracker(
     }
 
     fun match(detections: List<OcrBlock>): Pair<List<Match>, List<TrackedBlock>> {
+        // Deduplicate same-frame nested/overlapping detections first (keep larger complete block).
+        val cleanDetections = suppressOverlaps(detections)
         val usedTracks = BooleanArray(tracks.size)
-        val matches = ArrayList<Match>(detections.size)
+        val matches = ArrayList<Match>(cleanDetections.size)
 
-        for (det in detections) {
+        for (det in cleanDetections) {
             var bestIdx = -1
-            var bestScore = matchThreshold
+            var bestScore = 0f
+            var bestIou = 0f
+
             for (i in tracks.indices) {
                 if (usedTracks[i]) continue
                 val t = tracks[i]
                 val iou = det.box.iou(t.box)
-                if (iou >= bestScore) {
-                    bestScore = iou
+                val ioMin = det.box.ioMin(t.box)
+                val qualifies = iou >= matchThreshold || ioMin >= containmentThreshold
+                val score = max(iou, ioMin * 0.9f)
+                if (qualifies && score > bestScore) {
+                    bestScore = score
+                    bestIou = iou
                     bestIdx = i
                 }
             }
@@ -82,11 +82,36 @@ class IoUTracker(
             if (bestIdx >= 0) {
                 usedTracks[bestIdx] = true
                 val prev = tracks[bestIdx]
-                val smoothed = smoothBox(prev.box, det.box, bestScore)
+                val detArea = det.box.area
+                val prevArea = prev.box.area
+
+                // If incoming OCR is a tiny sub-fragment inside an already-translated big bubble,
+                // keep the big bubble completely intact instead of shrinking or stacking a mini box.
+                val isSubFragment = prev.isTranslated &&
+                    detArea < prevArea * 0.60f &&
+                    det.box.ioMin(prev.box) >= containmentThreshold
+
+                if (isSubFragment) {
+                    matches.add(
+                        Match(
+                            id = prev.id,
+                            raw = det.copy(text = prev.text, isVertical = prev.isVertical),
+                            smoothedBox = prev.box,
+                            reuseTranslation = prev.translatedText,
+                            reuseDisplayText = prev.displayText,
+                            reuseConversions = prev.conversions,
+                            wasReusedTranslated = true,
+                            previousBgArgb = prev.bgArgb,
+                            previousInkArgb = prev.inkArgb,
+                        ),
+                    )
+                    continue
+                }
+
+                val smoothed = smoothBox(prev.box, det.box, bestIou)
                 val sim = similarity(det.text, prev.text)
 
                 if (prev.isTranslated && sim >= lockSimilarity) {
-                    // Close enough OCR wobble -> keep locked translation completely steady!
                     matches.add(
                         Match(
                             id = prev.id,
@@ -103,7 +128,6 @@ class IoUTracker(
                         ),
                     )
                 } else if (prev.isTranslated) {
-                    // Text looks different — wait for consecutive confirmation before switching.
                     val normCand = canonical(det.text)
                     val isSamePending = prev.pendingText != null && similarity(normCand, prev.pendingText) >= 0.78f
                     val nextCount = if (isSamePending) prev.pendingCount + 1 else 1
@@ -172,11 +196,16 @@ class IoUTracker(
             }
         }
 
-        // Preserve FULL TrackedBlock (including displayText + price conversions!) during hysteresis hold.
+        // Only keep stale tracks that DO NOT overlap any active matched box (prevents double stacking!).
         val stale = ArrayList<TrackedBlock>()
         for (i in tracks.indices) {
             if (usedTracks[i]) continue
             val t = tracks[i]
+            val overlapsActive = matches.any { m ->
+                t.box.iou(m.smoothedBox) >= 0.20f || t.box.ioMin(m.smoothedBox) >= 0.40f
+            }
+            if (overlapsActive) continue
+
             val missed = t.missedFrames + 1
             if (missed <= maxMissedFrames) {
                 stale.add(
@@ -235,10 +264,6 @@ class IoUTracker(
         return prev.lerp(next, alpha)
     }
 
-    /**
-     * Similarity in [0..1] after stripping spaces & punctuation so minor OCR flicker
-     * (`"¥1,200"` vs `"¥1.200."` or `"Ramen\nSoup"` vs `"Ramen Soup"`) does not re-trigger NMT.
-     */
     internal fun similarity(a: String, b: String): Float {
         val ca = canonical(a)
         val cb = canonical(b)
@@ -247,7 +272,6 @@ class IoUTracker(
 
         val maxLen = max(ca.length, cb.length)
         if (maxLen > 120) {
-            // Fast Dice bigram overlap for long paragraphs
             val sa = bigrams(ca)
             val sb = bigrams(cb)
             if (sa.isEmpty() || sb.isEmpty()) return 0f
@@ -285,5 +309,51 @@ class IoUTracker(
             curr = tmp
         }
         return prev[m]
+    }
+
+    companion object {
+        /**
+         * Removes nested/duplicate OCR boxes within the same frame, keeping the larger
+         * (more complete) bounding box whenever two boxes heavily overlap.
+         */
+        fun suppressOverlaps(
+            blocks: List<OcrBlock>,
+            iouLimit: Float = 0.35f,
+            ioMinLimit: Float = 0.50f,
+        ): List<OcrBlock> {
+            if (blocks.size <= 1) return blocks
+            val sorted = blocks.sortedByDescending { it.box.area }
+            val kept = ArrayList<OcrBlock>(sorted.size)
+            for (cand in sorted) {
+                val duplicate = kept.any { k ->
+                    cand.box.iou(k.box) >= iouLimit || cand.box.ioMin(k.box) >= ioMinLimit
+                }
+                if (!duplicate) kept.add(cand)
+            }
+            return kept
+        }
+
+        /** Final safety pass over rendered TrackedBlocks so no two overlays ever stack. */
+        fun suppressTrackedOverlaps(
+            blocks: List<TrackedBlock>,
+            iouLimit: Float = 0.30f,
+            ioMinLimit: Float = 0.48f,
+        ): List<TrackedBlock> {
+            if (blocks.size <= 1) return blocks
+            // Prefer freshly seen (missedFrames == 0), translated, larger boxes.
+            val sorted = blocks.sortedWith(
+                compareBy<TrackedBlock> { it.missedFrames }
+                    .thenByDescending { it.isTranslated }
+                    .thenByDescending { it.box.area },
+            )
+            val kept = ArrayList<TrackedBlock>(sorted.size)
+            for (cand in sorted) {
+                val duplicate = kept.any { k ->
+                    cand.box.iou(k.box) >= iouLimit || cand.box.ioMin(k.box) >= ioMinLimit
+                }
+                if (!duplicate) kept.add(cand)
+            }
+            return kept
+        }
     }
 }

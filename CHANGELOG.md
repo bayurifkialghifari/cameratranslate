@@ -4,6 +4,14 @@ All notable changes to **CameraTranslate** (`com.karuhundeveloper.cameratranslat
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.4] - 2026-12-26
+
+### Fixed
+- **Eliminated stacked/duplicate translated boxes:**
+  - Added `NormRect.ioMin()` containment matching in `IoUTracker` so a small OCR sub-fragment inside an already-translated bubble locks onto the parent bubble instead of spawning a duplicate mini card on top.
+  - Dropped `stale` hysteresis tracks whenever they overlap any active matched box.
+  - Added same-frame `suppressOverlaps` and final `suppressTrackedOverlaps` deduplication in `TranslationPipeline` for both Live Camera and Floating Screen Bubble.
+
 ## [0.1.3] - 2026-12-26
 
 ### Fixed
