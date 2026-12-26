@@ -33,4 +33,14 @@ class TextCleanerTest {
         assertFalse(TextCleaner.isNoiseBlock("開", NormRect(0.5f, 0.5f, 0.53f, 0.53f), isDigitalScreen = true))
         assertFalse(TextCleaner.isNoiseBlock("Settings", NormRect(0.1f, 0.2f, 0.4f, 0.25f), isDigitalScreen = true))
     }
+
+    @Test
+    fun `skips english ui clutter when source language is japanese`() {
+        assertFalse(TextCleaner.matchesSourceOrConvertible("Reddit", LangCode.JA, true, true))
+        assertFalse(TextCleaner.matchesSourceOrConvertible("Share", LangCode.JA, true, true))
+        assertFalse(TextCleaner.matchesSourceOrConvertible("12/26/2026", LangCode.JA, true, true))
+        assertTrue(TextCleaner.matchesSourceOrConvertible("ワシもよく", LangCode.JA, true, true))
+        assertTrue(TextCleaner.matchesSourceOrConvertible("¥1,200", LangCode.JA, true, true))
+        assertTrue(TextCleaner.matchesSourceOrConvertible("Reddit", LangCode.EN, true, true))
+    }
 }

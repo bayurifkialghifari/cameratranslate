@@ -65,6 +65,14 @@ class TranslationPipeline(
         val ocrStart = SystemClock.elapsedRealtime()
         val rawBlocks = ocrEngine.recognize(ocrInput, config.sourceLang.script)
             .filterNot { TextCleaner.isNoiseBlock(it.text, it.box, isDigitalCapture) }
+            .filter {
+                TextCleaner.matchesSourceOrConvertible(
+                    text = it.text,
+                    sourceLang = config.sourceLang,
+                    allowCurrency = config.autoCurrency,
+                    allowUnits = config.autoUnits,
+                )
+            }
         val ocrMs = SystemClock.elapsedRealtime() - ocrStart
 
         if (ocrInput !== frame) {
@@ -81,12 +89,13 @@ class TranslationPipeline(
         val pairReady = translator.isPairReady(config.sourceLang, config.targetLang)
         var cacheHits = 0
         val finalized = ArrayList<TrackedBlock>(grouped.size + 4)
+        val pendingById = HashMap<Long, Pair<String?, Int>>()
 
         val (matches, stale) = if (reuseTracker) {
             tracker.match(grouped)
         } else {
             grouped.mapIndexed { idx, b ->
-                IoUTracker.Match(idx + 1L, b, b.box, null, false, null, null)
+                IoUTracker.Match(idx + 1L, b, b.box, null, null, null, false, null, null)
             } to emptyList()
         }
 
@@ -95,65 +104,75 @@ class TranslationPipeline(
             val normalizedForNmt = TextCleaner.normalizeForNmt(orig, config.sourceLang)
             val translated: String
             val isTranslated: Boolean
+            var display: String
+            val conversions = ArrayList<ConvertedValue>()
 
-            if (m.reuseTranslation != null && m.wasReusedTranslated) {
-                translated = m.reuseTranslation
-                isTranslated = true
-                cacheHits++
-            } else if (pairReady && normalizedForNmt.isNotEmpty()) {
-                val res = translator.translateOffline(normalizedForNmt, config.sourceLang, config.targetLang)
-                if (res != null) {
-                    translated = res
-                    isTranslated = true
-                } else {
-                    translated = normalizedForNmt
-                    isTranslated = false
-                }
-            } else {
-                translated = normalizedForNmt.ifEmpty { orig }
-                isTranslated = false
+            if (m.pendingText != null && m.pendingCount > 0) {
+                pendingById[m.id] = m.pendingText to m.pendingCount
             }
 
-            // Always run offline currency + unit conversion (works even before NMT pack download!)
-            val conversions = ArrayList<ConvertedValue>()
-            var display = if (isTranslated) translated else orig
+            if (m.reuseTranslation != null && m.wasReusedTranslated && m.reuseDisplayText != null) {
+                // Locked translation reused directly — prevents flicker & FX flipping across ticks.
+                translated = m.reuseTranslation
+                display = m.reuseDisplayText
+                conversions.addAll(m.reuseConversions.orEmpty())
+                isTranslated = true
+                cacheHits++
+            } else {
+                if (pairReady && normalizedForNmt.isNotEmpty()) {
+                    val res = translator.translateOffline(normalizedForNmt, config.sourceLang, config.targetLang)
+                    if (res != null) {
+                        translated = res
+                        isTranslated = true
+                    } else {
+                        translated = normalizedForNmt
+                        isTranslated = false
+                    }
+                } else {
+                    translated = normalizedForNmt.ifEmpty { orig }
+                    isTranslated = false
+                }
 
-            if (config.autoCurrency) {
-                val (rewritten, fxFound) = CurrencyConverter.convertInline(
-                    text = display,
-                    targetCurrency = config.targetCurrency,
-                    ratesPerUsd = config.ratesPerUsd,
-                    preferCnyForYenSymbol = config.sourceLang == LangCode.ZH,
-                )
-                display = rewritten
-                conversions.addAll(fxFound)
+                // Always run offline currency + unit conversion (works even before NMT pack download!)
+                display = if (isTranslated) translated else orig
 
-                // Also inspect original text if NMT stripped currency symbols (common with kanji 円/元/원).
-                if (fxFound.isEmpty() && display != orig) {
-                    val (_, origFx) = CurrencyConverter.convertInline(
-                        text = orig,
+                if (config.autoCurrency) {
+                    val (rewritten, fxFound) = CurrencyConverter.convertInline(
+                        text = display,
                         targetCurrency = config.targetCurrency,
                         ratesPerUsd = config.ratesPerUsd,
                         preferCnyForYenSymbol = config.sourceLang == LangCode.ZH,
                     )
-                    if (origFx.isNotEmpty()) {
-                        conversions.addAll(origFx)
-                        val summary = origFx.joinToString(" · ") { it.converted }
-                        display = "$display ($summary)"
+                    display = rewritten
+                    conversions.addAll(fxFound)
+
+                    // Also inspect original text if NMT stripped currency symbols (common with kanji 円/元/원).
+                    if (fxFound.isEmpty() && display != orig) {
+                        val (_, origFx) = CurrencyConverter.convertInline(
+                            text = orig,
+                            targetCurrency = config.targetCurrency,
+                            ratesPerUsd = config.ratesPerUsd,
+                            preferCnyForYenSymbol = config.sourceLang == LangCode.ZH,
+                        )
+                        if (origFx.isNotEmpty()) {
+                            conversions.addAll(origFx)
+                            val summary = origFx.joinToString(" · ") { it.converted }
+                            display = "$display ($summary)"
+                        }
                     }
                 }
-            }
 
-            if (config.autoUnits) {
-                val (rewritten, unitFound) = UnitConverter.convertInline(display)
-                display = rewritten
-                conversions.addAll(unitFound)
+                if (config.autoUnits) {
+                    val (rewritten, unitFound) = UnitConverter.convertInline(display)
+                    display = rewritten
+                    conversions.addAll(unitFound)
+                }
             }
 
             val (bg, ink) = if (sampleInpaint) {
                 val (rawBg, rawInk) = FramePreprocessor.sampleBoxColors(frame, m.smoothedBox)
                 if (m.previousBgArgb != null) {
-                    val smoothBg = ColorInpaintMath.smoothArgb(m.previousBgArgb, rawBg, 0.35f)
+                    val smoothBg = ColorInpaintMath.smoothArgb(m.previousBgArgb, rawBg, 0.25f)
                     smoothBg to ColorInpaintMath.pickContrastInk(smoothBg)
                 } else {
                     rawBg to rawInk
@@ -181,7 +200,7 @@ class TranslationPipeline(
 
         if (reuseTracker) {
             finalized.addAll(stale)
-            tracker.commit(finalized)
+            tracker.commit(finalized, pendingById)
         }
 
         val trMs = SystemClock.elapsedRealtime() - trStart
@@ -202,6 +221,8 @@ class TranslationPipeline(
             trackedCount = finalized.size,
             cacheHits = cacheHits,
             modelReady = pairReady,
+            imageWidth = frame.width,
+            imageHeight = frame.height,
         )
     }
 }

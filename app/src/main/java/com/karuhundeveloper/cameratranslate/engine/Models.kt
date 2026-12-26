@@ -130,6 +130,8 @@ data class FrameMetrics(
     val trackedCount: Int = 0,
     val cacheHits: Int = 0,
     val modelReady: Boolean = true,
+    val imageWidth: Int = 0,
+    val imageHeight: Int = 0,
 )
 
 enum class ModelState {

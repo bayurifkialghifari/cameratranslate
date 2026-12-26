@@ -73,4 +73,39 @@ object TextCleaner {
 
         return false
     }
+
+    /**
+     * Prevents non-target UI clutter (e.g., Reddit tabs, buttons, English titles, dates) from
+     * flooding OCR/NMT when scanning a specific non-Latin script such as Japanese, Korean,
+     * Chinese, or Devanagari. Keeps blocks containing currencies or units so travelers still
+     * see live price/unit conversions on mixed menus.
+     */
+    fun matchesSourceOrConvertible(
+        text: String,
+        sourceLang: LangCode,
+        allowCurrency: Boolean,
+        allowUnits: Boolean,
+    ): Boolean {
+        val clean = text.trim()
+        if (clean.isEmpty()) return false
+
+        val scriptMatch = when (sourceLang.script) {
+            ScriptType.JAPANESE -> clean.any { c ->
+                val code = c.code
+                code in 0x3040..0x30FF || code in 0x4E00..0x9FFF
+            }
+            ScriptType.KOREAN -> clean.any { c ->
+                val code = c.code
+                code in 0xAC00..0xD7AF || code in 0x3130..0x318F
+            }
+            ScriptType.CHINESE -> clean.any { it.code in 0x4E00..0x9FFF }
+            ScriptType.DEVANAGARI -> clean.any { it.code in 0x0900..0x097F }
+            ScriptType.LATIN -> true
+        }
+        if (scriptMatch) return true
+
+        if (allowCurrency && CurrencyConverter.convertInline(clean).second.isNotEmpty()) return true
+        if (allowUnits && UnitConverter.convertInline(clean).second.isNotEmpty()) return true
+        return false
+    }
 }

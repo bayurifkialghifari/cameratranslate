@@ -72,9 +72,9 @@ object VerticalTextGrouper {
         val horizontalGap = maxOf(0f, maxOf(a.left - b.right, b.left - a.right))
         val verticalOverlap = minOf(a.bottom, b.bottom) - maxOf(a.top, b.top)
         val minHeight = minOf(a.height, b.height).coerceAtLeast(1e-4f)
-        val verticalAligned = verticalOverlap / minHeight > 0.35f ||
-            abs(a.top - b.top) < minHeight * 0.4f
-        return horizontalGap <= avgWidth * 1.45f && verticalAligned
+        val verticalAligned = verticalOverlap / minHeight > 0.25f ||
+            abs(a.top - b.top) < minHeight * 0.5f
+        return horizontalGap <= avgWidth * 2.1f && verticalAligned
     }
 
     fun containsCjk(text: String): Boolean {

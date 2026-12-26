@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class LiveFrameAnalyzer(
     private val pipeline: TranslationPipeline,
     private val scope: CoroutineScope,
-    private val minIntervalMs: Long = 260L,
+    private val minIntervalMs: Long = 320L,
     private val maxEdgePx: Int = 960,
     private val onTickComplete: () -> Unit = {},
 ) : ImageAnalysis.Analyzer {

@@ -42,9 +42,23 @@ class MlKitOcrEngine : OcrEngine {
         val visionText = recognizerFor(script).process(image).await()
 
         val blocks = ArrayList<OcrBlock>(visionText.textBlocks.size)
+        val isCjkScript = script == ScriptType.JAPANESE || script == ScriptType.CHINESE || script == ScriptType.KOREAN
         for (block in visionText.textBlocks) {
             val rect = block.boundingBox ?: continue
-            val text = block.text.trim()
+            val isBlockVertical = isCjkScript && block.lines.any { line ->
+                val lr = line.boundingBox ?: return@any false
+                lr.height() > lr.width() * 1.35f
+            }
+
+            // Reorder vertical CJK lines right-to-left (traditional manga speech-bubble order)
+            // so sentences are coherent before NMT instead of scrambled left-to-right fragments.
+            val text = if (isBlockVertical && block.lines.size >= 2) {
+                block.lines
+                    .sortedByDescending { it.boundingBox?.centerX() ?: 0 }
+                    .joinToString("") { it.text.replace("\n", "").trim() }
+            } else {
+                block.text.trim()
+            }
             if (text.isEmpty()) continue
             val norm = NormRect(
                 left = rect.left / w,
@@ -57,7 +71,7 @@ class MlKitOcrEngine : OcrEngine {
                 OcrBlock(
                     text = text,
                     box = norm,
-                    isVertical = norm.height > norm.width * 1.45f,
+                    isVertical = isBlockVertical || norm.height > norm.width * 1.35f,
                 ),
             )
         }
