@@ -4,6 +4,13 @@ All notable changes to **CameraTranslate** (`com.karuhundeveloper.cameratranslat
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-26
+
+### Changed
+- Replaced generic blue accent with **Acid Volt** (`#C8F135`) paired with deep obsidian ink (`#101114`) and high-contrast light-mode olive text (`#476400`).
+- Redesigned launcher icon, in-app `CameraTranslateMark`, and floating screen bubble icon (`ic_bubble_translate.xml`) with opposing optical aperture arcs, geometric `A` glyph, and live laser scanline.
+- Added `darkSurface` styling to `ModeSegmentedPill` inside the dark translucent camera bottom dock.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

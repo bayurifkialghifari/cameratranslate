@@ -28,7 +28,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 - Never fabricate FPS, OCR latency, model status, or translations.
 - Always surface honest model state (`Ready offline` vs `Model needed`).
-- Single UI accent color: **Optical Cobalt** (`#1E5CE6` light, `#5B8DFF` dark) on matte neutral zinc/carbon base matching sibling app `CameraTransfer`.
+- Single UI accent color: **Acid Volt** (`#C8F135` fill with `#101114` ink; `#476400` text accent in light mode) on matte stone/obsidian neutral base matching sibling app `CameraTransfer` (no generic blue).
 - Verify both light and dark themes.
 
 ## Git workflow rules

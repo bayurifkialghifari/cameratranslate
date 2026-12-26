@@ -170,7 +170,7 @@ fun ModelsAndFxScreen(
                                 state == ModelState.DOWNLOADING -> CircularProgressIndicator(
                                     modifier = Modifier.size(22.dp),
                                     strokeWidth = 2.5.dp,
-                                    color = palette.accent,
+                                    color = palette.accentText,
                                 )
                                 state == ModelState.READY -> IconButton(onClick = { onDeleteModel(lang) }) {
                                     Icon(
@@ -184,10 +184,10 @@ fun ModelsAndFxScreen(
                                         imageVector = Icons.Rounded.Download,
                                         contentDescription = null,
                                         modifier = Modifier.size(18.dp),
-                                        tint = palette.accent,
+                                        tint = palette.accentText,
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(stringResource(R.string.download), color = palette.accent)
+                                    Text(stringResource(R.string.download), color = palette.accentText)
                                 }
                             }
                         }
@@ -296,7 +296,7 @@ fun ModelsAndFxScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Edit,
                                 contentDescription = null,
-                                tint = palette.accent,
+                                tint = palette.accentText,
                                 modifier = Modifier.size(18.dp),
                             )
                         }

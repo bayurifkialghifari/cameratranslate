@@ -43,7 +43,7 @@ app/src/main/java/com/karuhundeveloper/cameratranslate/
 │   ├── HistoryScreen.kt       In-memory capture log & copy inspector
 │   ├── Sheets.kt              Menu, How-it-works, Language picker, Box inspector
 │   ├── Components.kt          CameraTranslateMark, ModeSegmentedPill, StatusPill
-│   └── theme/Theme.kt         Matte zinc paper / obsidian carbon + Optical Cobalt
+│   └── theme/Theme.kt         Matte stone paper / obsidian carbon + Acid Volt (#C8F135)
 └── util/Format.kt             Latency, FPS, FX timestamp formatters
 ```
 
@@ -90,8 +90,9 @@ AR Overlay Canvas (+ GyroStabilizer offset at 60 Hz between OCR ticks)
 
 Same disciplined industrial family as sibling apps `ToneDrop` (acoustic teal) and `CameraTransfer` (Signal Vermilion `#D1431B`), using its own distinct single accent:
 
-- **Light:** matte studio paper `#F5F5F2`, surface `#FFFFFF`, muted `#EAEAE5`, accent **Optical Cobalt** `#1E5CE6`
-- **Dark:** obsidian carbon `#0C0D0F`, surface `#15161A`, muted `#1F2126`, accent **Optical Cobalt** `#5B8DFF`
+- **Light:** matte stone paper `#F4F4F0`, surface `#FFFFFF`, muted `#E7E7E0`, fill accent **Acid Volt** `#C8F135` (with `#101114` ink), text accent `#476400`
+- **Dark:** obsidian carbon `#0B0C0E`, surface `#141619`, muted `#1E2025`, accent **Acid Volt** `#C8F135` (with `#0E1012` ink)
+- **Icon mark:** deep obsidian lens squircle (`#101114`) with inner optical depth ring, opposing Acid Volt / white aperture arcs, crisp geometric `A` glyph, and central horizontal scanline slicing into translated output bars. Same mark geometry powers the launcher icon, in-app hero, and Floating Screen Bubble.
 - **Typography:** crisp system sans-serif with tight display tracking (`-0.7sp`), tabular numeric badges for live FPS / ms / prices.
 - **Layout rhythm:**
   - Top bar: brand mark + app name + GitHub + Info + Menu.

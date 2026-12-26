@@ -44,45 +44,123 @@ import com.karuhundeveloper.cameratranslate.ui.theme.TranslateTheme
 import kotlin.math.roundToInt
 
 /**
- * Swiss minimalist brand mark matching CameraTransfer's icon grammar:
- * Optical Cobalt rounded tile, 4 crisp viewfinder brackets, source glyph bars,
- * and obsidian translated overlay card.
+ * Dribbble-inspired anti-slop brand mark:
+ * Deep obsidian lens squircle, subtle optical depth ring, opposing Acid Volt + white
+ * aperture arcs (live scan & swap motion), crisp geometric "A" glyph, and a central
+ * live laser scanline slicing down into translated bars.
  */
 @Composable
 fun CameraTranslateMark(modifier: Modifier = Modifier) {
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
+        val volt = Color(0xFFC8F135)
+        val white = Color(0xFFFAFAF8)
+        val obsidian = Color(0xFF101114)
+        val ringBg = Color(0xFF1A1D23)
 
+        // Matte obsidian squircle base
         drawRoundRect(
-            color = Color(0xFF1E5CE6),
-            topLeft = Offset(0f, 0f),
+            color = obsidian,
+            topLeft = Offset.Zero,
             size = Size(w, h),
-            cornerRadius = CornerRadius(w * 0.22f, w * 0.22f),
+            cornerRadius = CornerRadius(w * 0.24f, w * 0.24f),
         )
 
-        val fg = Color(0xFFFAFAF8)
-        val dark = Color(0xFF111318)
-        val sw = w * 0.052f
-        val stroke = Stroke(width = sw, cap = StrokeCap.Butt, join = StrokeJoin.Miter)
-        val pad = w * 0.19f
-        val arm = w * 0.16f
+        // Subtle inner lens depth circle
+        drawCircle(
+            color = ringBg,
+            radius = w * 0.36f,
+            center = Offset(w * 0.5f, h * 0.5f),
+        )
 
-        val brackets = Path().apply {
-            moveTo(pad, pad + arm); lineTo(pad, pad); lineTo(pad + arm, pad)
-            moveTo(w - pad - arm, pad); lineTo(w - pad, pad); lineTo(w - pad, pad + arm)
-            moveTo(w - pad, h - pad - arm); lineTo(w - pad, h - pad); lineTo(w - pad - arm, h - pad)
-            moveTo(pad + arm, h - pad); lineTo(pad, h - pad); lineTo(pad, h - pad - arm)
+        // Thin hairline rim so the mark separates cleanly on dark backgrounds
+        drawRoundRect(
+            color = Color(0x28FFFFFF),
+            topLeft = Offset(w * 0.01f, w * 0.01f),
+            size = Size(w * 0.98f, h * 0.98f),
+            cornerRadius = CornerRadius(w * 0.235f, w * 0.235f),
+            style = Stroke(width = maxOf(1f, w * 0.018f)),
+        )
+
+        // Dual opposing aperture arcs (top-left Acid Volt, bottom-right crisp white)
+        val arcPad = w * 0.20f
+        val arcSize = Size(w - arcPad * 2f, h - arcPad * 2f)
+        val arcStroke = Stroke(width = w * 0.062f, cap = StrokeCap.Round)
+        drawArc(
+            color = volt,
+            startAngle = 192f,
+            sweepAngle = 104f,
+            useCenter = false,
+            topLeft = Offset(arcPad, arcPad),
+            size = arcSize,
+            style = arcStroke,
+        )
+        drawArc(
+            color = white,
+            startAngle = 12f,
+            sweepAngle = 104f,
+            useCenter = false,
+            topLeft = Offset(arcPad, arcPad),
+            size = arcSize,
+            style = arcStroke,
+        )
+
+        // Subtle directional tick at top of Acid Volt arc
+        val arrow = Path().apply {
+            moveTo(w * 0.59f, h * 0.16f)
+            lineTo(w * 0.68f, h * 0.23f)
+            lineTo(w * 0.58f, h * 0.275f)
         }
-        drawPath(brackets, color = fg, style = stroke)
+        drawPath(
+            path = arrow,
+            color = volt,
+            style = Stroke(width = w * 0.05f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
 
-        // Source text bars (top-left)
-        drawRect(color = fg, topLeft = Offset(w * 0.30f, h * 0.31f), size = Size(w * 0.27f, h * 0.10f))
-        drawRect(color = fg, topLeft = Offset(w * 0.30f, h * 0.45f), size = Size(w * 0.18f, h * 0.07f))
+        // Geometric "A" source glyph above the laser scanline
+        val aOuter = Path().apply {
+            moveTo(w * 0.44f, h * 0.305f)
+            lineTo(w * 0.535f, h * 0.305f)
+            lineTo(w * 0.64f, h * 0.535f)
+            lineTo(w * 0.56f, h * 0.535f)
+            lineTo(w * 0.532f, h * 0.472f)
+            lineTo(w * 0.432f, h * 0.472f)
+            lineTo(w * 0.405f, h * 0.535f)
+            lineTo(w * 0.33f, h * 0.535f)
+            close()
+        }
+        drawPath(path = aOuter, color = white)
 
-        // Inpainted translated overlay block (bottom-right)
-        drawRect(color = dark, topLeft = Offset(w * 0.45f, h * 0.54f), size = Size(w * 0.27f, h * 0.17f))
-        drawRect(color = fg, topLeft = Offset(w * 0.50f, h * 0.605f), size = Size(w * 0.17f, h * 0.042f))
+        val aHole = Path().apply {
+            moveTo(w * 0.484f, h * 0.37f)
+            lineTo(w * 0.448f, h * 0.435f)
+            lineTo(w * 0.518f, h * 0.435f)
+            close()
+        }
+        drawPath(path = aHole, color = ringBg)
+
+        // Central Acid Volt laser scanline (live OCR -> translate)
+        drawRoundRect(
+            color = volt,
+            topLeft = Offset(w * 0.22f, h * 0.545f),
+            size = Size(w * 0.56f, h * 0.06f),
+            cornerRadius = CornerRadius(h * 0.03f, h * 0.03f),
+        )
+
+        // Translated output bars beneath the scanline
+        drawRoundRect(
+            color = volt,
+            topLeft = Offset(w * 0.35f, h * 0.648f),
+            size = Size(w * 0.30f, h * 0.052f),
+            cornerRadius = CornerRadius(h * 0.026f, h * 0.026f),
+        )
+        drawRoundRect(
+            color = white,
+            topLeft = Offset(w * 0.415f, h * 0.728f),
+            size = Size(w * 0.17f, h * 0.044f),
+            cornerRadius = CornerRadius(h * 0.022f, h * 0.022f),
+        )
     }
 }
 
@@ -92,17 +170,23 @@ fun ModeSegmentedPill(
     selected: ScanMode,
     onSelect: (ScanMode) -> Unit,
     modifier: Modifier = Modifier,
+    darkSurface: Boolean = false,
 ) {
     val palette = TranslateTheme.palette
     val items = ScanMode.entries
     val selectedIndex = items.indexOf(selected).coerceAtLeast(0)
+
+    val trackBg = if (darkSurface) Color(0xFF1A1D22) else palette.surfaceMuted
+    val thumbBg = if (darkSurface) Color(0xFF2B2F37) else palette.surface
+    val activeText = if (darkSurface) Color(0xFFC8F135) else palette.accentText
+    val inactiveText = if (darkSurface) Color(0xFF9EA2AB) else palette.muted
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(23.dp))
-            .background(palette.surfaceMuted)
+            .background(trackBg)
             .padding(4.dp),
     ) {
         val segWidth = maxWidth / items.size
@@ -117,16 +201,16 @@ fun ModeSegmentedPill(
                 .offset { IntOffset(thumbOffset.toPx().roundToInt(), 0) }
                 .fillMaxHeight()
                 .fillMaxWidth(1f / items.size)
-                .shadow(elevation = 1.dp, shape = RoundedCornerShape(19.dp))
+                .shadow(elevation = if (darkSurface) 0.dp else 1.dp, shape = RoundedCornerShape(19.dp))
                 .clip(RoundedCornerShape(19.dp))
-                .background(palette.surface),
+                .background(thumbBg),
         )
 
         Row(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
             items.forEach { mode ->
                 val isSelected = mode == selected
                 val textColor by animateColorAsState(
-                    targetValue = if (isSelected) palette.accent else palette.muted,
+                    targetValue = if (isSelected) activeText else inactiveText,
                     label = "modeTextColor",
                 )
                 Box(

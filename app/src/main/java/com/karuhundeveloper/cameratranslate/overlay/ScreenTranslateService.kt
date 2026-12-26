@@ -157,14 +157,13 @@ class ScreenTranslateService : Service() {
         val sizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 56f, resources.displayMetrics).toInt()
 
         val icon = ImageView(this).apply {
-            setImageResource(android.R.drawable.ic_menu_search)
-            setColorFilter(Color.WHITE)
-            val pad = (sizePx * 0.25f).toInt()
+            setImageResource(R.drawable.ic_bubble_translate)
+            val pad = (sizePx * 0.22f).toInt()
             setPadding(pad, pad, pad, pad)
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(Color.parseColor("#1E5CE6"))
-                setStroke(4, Color.argb(180, 255, 255, 255))
+                setColor(Color.parseColor("#101114"))
+                setStroke(5, Color.parseColor("#C8F135"))
             }
             elevation = 16f
         }

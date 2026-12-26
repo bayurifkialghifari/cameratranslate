@@ -3,23 +3,41 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Corner viewfinder brackets -->
+    <!-- Dual opposing optical aperture arcs (safe zone 21..87) -->
     <path
-        android:pathData="M29,43 L29,29 L43,29 M65,29 L79,29 L79,43 M79,65 L79,79 L65,79 M43,79 L29,79 L29,65"
-        android:strokeWidth="4.6"
+        android:pathData="M28,48 A26.5,26.5 0 0,1 67,29.5"
+        android:strokeWidth="5.2"
+        android:strokeColor="#C8F135"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M80,60 A26.5,26.5 0 0,1 41,78.5"
+        android:strokeWidth="5.2"
         android:strokeColor="#FAFAF8"
-        android:strokeLineCap="butt"
-        android:strokeLineJoin="miter" />
-    <!-- Top-left source glyph block -->
+        android:strokeLineCap="round" />
+
+    <!-- Top-right optical arrow head on lime arc -->
+    <path
+        android:pathData="M62,24 L69,30 L61,34"
+        android:strokeWidth="4.4"
+        android:strokeColor="#C8F135"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Sculptural geometric "A" glyph above the scanline -->
     <path
         android:fillColor="#FAFAF8"
-        android:pathData="M38,38h20v8h-20z M38,49h13v6h-13z" />
-    <!-- Bottom-right translated card (obsidian) -->
+        android:pathData="M45,35 L54,35 L65,61 L58,61 L55.4,54.2 L43.6,54.2 L41,61 L34.2,61 Z M49.5,41.8 L45.6,50 L53.4,50 Z" />
+
+    <!-- Laser scanline bar slicing through center (live OCR -> translate) -->
     <path
-        android:fillColor="#111318"
-        android:pathData="M49,57h21v13h-21z" />
-    <!-- Accent underline inside translated card -->
+        android:fillColor="#C8F135"
+        android:pathData="M26,56.5 h56 a2.6,2.6 0 0,1 0,5.2 h-56 a2.6,2.6 0 0,1 0,-5.2 z" />
+
+    <!-- Translated output bars below the scanline -->
+    <path
+        android:fillColor="#C8F135"
+        android:pathData="M41,65.5 h26 a2.4,2.4 0 0,1 0,4.8 h-26 a2.4,2.4 0 0,1 0,-4.8 z" />
     <path
         android:fillColor="#FAFAF8"
-        android:pathData="M53,62h13v3h-13z" />
+        android:pathData="M47,73 h14 a2,2 0 0,1 0,4 h-14 a2,2 0 0,1 0,-4 z" />
 </vector>

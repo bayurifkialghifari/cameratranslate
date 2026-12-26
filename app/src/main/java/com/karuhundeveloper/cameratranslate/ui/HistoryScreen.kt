@@ -131,7 +131,7 @@ fun HistoryScreen(
                                 StatusPill(
                                     label = "${entry.sourceLang.displayShort} → ${entry.targetLang.displayShort}",
                                     bg = palette.accentSoft,
-                                    fg = palette.accent,
+                                    fg = palette.accentText,
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
@@ -147,7 +147,7 @@ fun HistoryScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.ContentCopy,
                                         contentDescription = stringResource(R.string.copy),
-                                        tint = palette.accent,
+                                        tint = palette.accentText,
                                         modifier = Modifier.size(18.dp),
                                     )
                                 }

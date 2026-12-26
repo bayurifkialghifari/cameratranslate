@@ -46,7 +46,7 @@ import com.karuhundeveloper.cameratranslate.engine.ScanMode
 import com.karuhundeveloper.cameratranslate.ui.theme.TranslateTheme
 
 /**
- * Home screen mirroring CameraTransfer's calm industrial layout with Optical Cobalt identity:
+ * Home screen mirroring CameraTransfer's calm industrial layout with Acid Volt / Obsidian identity:
  * top bar -> left-aligned hero -> dual action cards -> mode segmented pill -> Offline FX summary card.
  */
 @Composable
@@ -144,7 +144,7 @@ fun HomeScreen(
                                 fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 1.6.sp,
                             ),
-                            color = palette.accent,
+                            color = palette.accentText,
                         )
                     }
                 }
@@ -186,7 +186,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Rounded.SwapHoriz,
                                 contentDescription = stringResource(R.string.swap_languages),
-                                tint = palette.accent,
+                                tint = palette.accentText,
                             )
                         }
                         Text(
@@ -333,7 +333,7 @@ fun HomeScreen(
                             if (uiState.autoUnits) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                         ),
                         style = MaterialTheme.typography.labelSmall,
-                        color = palette.accent,
+                        color = palette.accentText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -364,8 +364,8 @@ private fun HomeActionCard(
     val bg = if (filled) palette.accent else palette.surface
     val fg = if (filled) palette.onAccent else palette.text
     val subFg = if (filled) palette.onAccent.copy(alpha = 0.84f) else palette.muted
-    val iconTint = if (filled) palette.onAccent else palette.accent
-    val iconBg = if (filled) palette.onAccent.copy(alpha = 0.16f) else palette.accentSoft
+    val iconTint = if (filled) palette.onAccent else palette.accentText
+    val iconBg = if (filled) palette.onAccent.copy(alpha = 0.14f) else palette.accentSoft
     val border = when {
         filled -> null
         highlightBorder -> BorderStroke(1.5.dp, palette.accent)

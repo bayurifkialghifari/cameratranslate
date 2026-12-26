@@ -311,9 +311,9 @@ fun LiveCameraScreen(
                 }
                 val inkArgb = if (uiState.inpaintEnabled) block.inkArgb else android.graphics.Color.WHITE
                 val borderColor = if (block.conversions.isNotEmpty()) {
-                    Color(0xFF3EC482)
+                    Color(0xFFC8F135)
                 } else {
-                    palette.accent.copy(alpha = 0.72f)
+                    Color(0xCCFFFFFF)
                 }
 
                 drawRoundRect(
@@ -392,7 +392,7 @@ fun LiveCameraScreen(
                         Icon(
                             imageVector = Icons.Rounded.SwapHoriz,
                             contentDescription = stringResource(R.string.swap_languages),
-                            tint = Color(0xFF5B8DFF),
+                            tint = Color(0xFFC8F135),
                             modifier = Modifier
                                 .padding(horizontal = 8.dp)
                                 .size(20.dp)
@@ -469,7 +469,7 @@ fun LiveCameraScreen(
                         Text(
                             text = stringResource(R.string.download_now),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFF5B8DFF),
+                            color = Color(0xFFC8F135),
                             modifier = Modifier.clickable(onClick = onOpenModelsFx),
                         )
                     }
@@ -502,6 +502,7 @@ fun LiveCameraScreen(
                     ModeSegmentedPill(
                         selected = uiState.mode,
                         onSelect = onSelectMode,
+                        darkSurface = true,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Row(
@@ -514,7 +515,7 @@ fun LiveCameraScreen(
                             shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (uiState.isFrozen) palette.accent else Color(0xFF23262E),
-                                contentColor = Color.White,
+                                contentColor = if (uiState.isFrozen) palette.onAccent else Color.White,
                             ),
                         ) {
                             Icon(

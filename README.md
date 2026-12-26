@@ -29,7 +29,7 @@ Offline-first Android **live camera & screen translator** with **in-place price 
 ## Architecture & Docs
 
 - [PRD.md](PRD.md) — Product scope, pipeline design, non-goals, and verification targets.
-- [DESIGN.md](DESIGN.md) — Module layout, pure-Kotlin engine architecture, data flow, and Optical Cobalt visual identity.
+- [DESIGN.md](DESIGN.md) — Module layout, pure-Kotlin engine architecture, data flow, and Acid Volt / Obsidian visual identity.
 - [CHANGELOG.md](CHANGELOG.md) — Version history.
 - [AGENTS.md](AGENTS.md) — Build, architecture, honesty, and commit guidelines.
 

@@ -74,17 +74,17 @@ fun MenuSheet(
 
             MenuItemRow(
                 label = stringResource(R.string.menu_models_fx),
-                icon = { Icon(Icons.Rounded.Translate, null, tint = palette.accent) },
+                icon = { Icon(Icons.Rounded.Translate, null, tint = palette.accentText) },
                 onClick = { onDismiss(); onOpenModelsFx() },
             )
             MenuItemRow(
                 label = stringResource(R.string.menu_history, historyCount),
-                icon = { Icon(Icons.Rounded.History, null, tint = palette.accent) },
+                icon = { Icon(Icons.Rounded.History, null, tint = palette.accentText) },
                 onClick = { onDismiss(); onOpenHistory() },
             )
             MenuItemRow(
                 label = stringResource(R.string.menu_how_it_works),
-                icon = { Icon(Icons.Rounded.Info, null, tint = palette.accent) },
+                icon = { Icon(Icons.Rounded.Info, null, tint = palette.accentText) },
                 onClick = { onDismiss(); onOpenHelp() },
             )
             MenuItemRow(
@@ -167,7 +167,7 @@ private fun StageItem(title: String, body: String) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
-            color = palette.accent,
+            color = palette.accentText,
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
@@ -220,11 +220,11 @@ fun LanguagePickerSheet(
                         style = MaterialTheme.typography.bodyLarge.copy(
                             fontWeight = if (lang == selected) FontWeight.SemiBold else FontWeight.Normal,
                         ),
-                        color = if (lang == selected) palette.accent else palette.text,
+                        color = if (lang == selected) palette.accentText else palette.text,
                         modifier = Modifier.weight(1f),
                     )
                     if (lang == selected) {
-                        Icon(Icons.Rounded.Check, contentDescription = null, tint = palette.accent)
+                        Icon(Icons.Rounded.Check, contentDescription = null, tint = palette.accentText)
                     }
                 }
             }
@@ -273,7 +273,7 @@ fun BoxInspectorSheet(
                 Text(
                     text = stringResource(R.string.inspector_translated),
                     style = MaterialTheme.typography.labelMedium,
-                    color = palette.accent,
+                    color = palette.accentText,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
