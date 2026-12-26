@@ -10,6 +10,7 @@ import com.karuhundeveloper.cameratranslate.engine.FrameMetrics
 import com.karuhundeveloper.cameratranslate.engine.IoUTracker
 import com.karuhundeveloper.cameratranslate.engine.LangCode
 import com.karuhundeveloper.cameratranslate.engine.ScanMode
+import com.karuhundeveloper.cameratranslate.engine.TextCleaner
 import com.karuhundeveloper.cameratranslate.engine.TrackedBlock
 import com.karuhundeveloper.cameratranslate.engine.UnitConverter
 import com.karuhundeveloper.cameratranslate.engine.VerticalTextGrouper
@@ -42,6 +43,7 @@ class TranslationPipeline(
         config: UiState,
         sampleInpaint: Boolean = true,
         reuseTracker: Boolean = true,
+        isDigitalCapture: Boolean = false,
     ): Pair<List<TrackedBlock>, FrameMetrics> {
         val totalStart = SystemClock.elapsedRealtime()
         val pairKey = "${config.sourceLang.bcp47}->${config.targetLang.bcp47}"
@@ -52,7 +54,9 @@ class TranslationPipeline(
         lastMode = config.mode
         lastPair = pairKey
 
-        val ocrInput = if (config.mode == ScanMode.SCREEN) {
+        // Screen de-moiré blur is ONLY for photographing physical LCD/OLED displays with a camera.
+        // Applying it to a crisp digital MediaProjection screenshot makes OCR worse.
+        val ocrInput = if (config.mode == ScanMode.SCREEN && !isDigitalCapture) {
             FramePreprocessor.denoiseForScreen(frame)
         } else {
             frame
@@ -60,6 +64,7 @@ class TranslationPipeline(
 
         val ocrStart = SystemClock.elapsedRealtime()
         val rawBlocks = ocrEngine.recognize(ocrInput, config.sourceLang.script)
+            .filterNot { TextCleaner.isNoiseBlock(it.text, it.box, isDigitalCapture) }
         val ocrMs = SystemClock.elapsedRealtime() - ocrStart
 
         if (ocrInput !== frame) {
@@ -87,6 +92,7 @@ class TranslationPipeline(
 
         for (m in matches) {
             val orig = m.raw.text
+            val normalizedForNmt = TextCleaner.normalizeForNmt(orig, config.sourceLang)
             val translated: String
             val isTranslated: Boolean
 
@@ -94,17 +100,17 @@ class TranslationPipeline(
                 translated = m.reuseTranslation
                 isTranslated = true
                 cacheHits++
-            } else if (pairReady) {
-                val res = translator.translateOffline(orig, config.sourceLang, config.targetLang)
+            } else if (pairReady && normalizedForNmt.isNotEmpty()) {
+                val res = translator.translateOffline(normalizedForNmt, config.sourceLang, config.targetLang)
                 if (res != null) {
                     translated = res
                     isTranslated = true
                 } else {
-                    translated = orig
+                    translated = normalizedForNmt
                     isTranslated = false
                 }
             } else {
-                translated = orig
+                translated = normalizedForNmt.ifEmpty { orig }
                 isTranslated = false
             }
 
@@ -195,6 +201,7 @@ class TranslationPipeline(
             analyzerHz = hz,
             trackedCount = finalized.size,
             cacheHits = cacheHits,
+            modelReady = pairReady,
         )
     }
 }

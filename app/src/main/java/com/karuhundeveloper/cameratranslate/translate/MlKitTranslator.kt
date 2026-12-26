@@ -43,8 +43,10 @@ class MlKitTranslator : TranslationEngine {
 
     override suspend fun isPairReady(source: LangCode, target: LangCode): Boolean {
         if (source == target) return true
-        val srcOk = source == LangCode.EN || readyCache[source.bcp47] ?: checkSingle(source)
-        val dstOk = target == LangCode.EN || readyCache[target.bcp47] ?: checkSingle(target)
+        // Re-check whenever cached state is not READY so a separate Service/Activity sees
+        // newly downloaded offline packs immediately without restarting.
+        val srcOk = source == LangCode.EN || (readyCache[source.bcp47] == true) || checkSingle(source)
+        val dstOk = target == LangCode.EN || (readyCache[target.bcp47] == true) || checkSingle(target)
         return srcOk && dstOk
     }
 

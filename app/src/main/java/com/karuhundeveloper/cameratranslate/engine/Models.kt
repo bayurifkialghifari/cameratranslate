@@ -129,6 +129,7 @@ data class FrameMetrics(
     val analyzerHz: Float = 0f,
     val trackedCount: Int = 0,
     val cacheHits: Int = 0,
+    val modelReady: Boolean = true,
 )
 
 enum class ModelState {
