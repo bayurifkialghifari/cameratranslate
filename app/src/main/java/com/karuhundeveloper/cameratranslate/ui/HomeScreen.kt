@@ -130,8 +130,8 @@ fun HomeScreen(
 
                 // Hero mark + title + uppercase tagline
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    CameraTranslateMark(modifier = Modifier.size(58.dp))
-                    Spacer(modifier = Modifier.width(16.dp))
+                    CameraTranslateMark(modifier = Modifier.size(64.dp))
+                    Spacer(modifier = Modifier.width(14.dp))
                     Column {
                         Text(
                             text = stringResource(R.string.app_name),

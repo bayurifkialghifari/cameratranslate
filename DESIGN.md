@@ -92,7 +92,7 @@ Same disciplined industrial family as sibling apps `ToneDrop` (acoustic teal) an
 
 - **Light:** matte stone paper `#F4F4F0`, surface `#FFFFFF`, muted `#E7E7E0`, fill accent **Acid Volt** `#C8F135` (with `#101114` ink), text accent `#476400`
 - **Dark:** obsidian carbon `#0B0C0E`, surface `#141619`, muted `#1E2025`, accent **Acid Volt** `#C8F135` (with `#0E1012` ink)
-- **Icon mark:** deep obsidian lens squircle (`#101114`) with inner optical depth ring, opposing Acid Volt / white aperture arcs, crisp geometric `A` glyph, and central horizontal scanline slicing into translated output bars. Same mark geometry powers the launcher icon, in-app hero, and Floating Screen Bubble.
+- **Icon mark:** clean standalone **Camera-Bubble** silhouette (matching sibling app `TeddyGuard`'s minimal flat geometry with no outer cage box) — plump Acid Volt body (`#C8F135`), compact viewfinder bump, bottom-left speech tail, crisp white iris ring, deep obsidian pupil (`#101114`), and sparkle highlight. Same mark powers the launcher icon, in-app hero, and Floating Screen Bubble.
 - **Typography:** crisp system sans-serif with tight display tracking (`-0.7sp`), tabular numeric badges for live FPS / ms / prices.
 - **Layout rhythm:**
   - Top bar: brand mark + app name + GitHub + Info + Menu.

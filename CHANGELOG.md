@@ -4,6 +4,11 @@ All notable changes to **CameraTranslate** (`com.karuhundeveloper.cameratranslat
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.5] - 2026-12-26
+
+### Changed
+- Redesigned brand mark to a clean standalone **Camera-Bubble silhouette** (inspired by sibling app `TeddyGuard`'s minimal flat geometry — no outer black cage box): plump Acid Volt body, compact viewfinder bump, speech tail, crisp white iris ring, obsidian pupil, and sparkle highlight across `CameraTranslateMark`, adaptive launcher icon, and floating bubble icon.
+
 ## [0.1.4] - 2026-12-26
 
 ### Fixed

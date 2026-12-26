@@ -1,43 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Dual opposing optical aperture arcs (safe zone 21..87) -->
-    <path
-        android:pathData="M28,48 A26.5,26.5 0 0,1 67,29.5"
-        android:strokeWidth="5.2"
-        android:strokeColor="#C8F135"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M80,60 A26.5,26.5 0 0,1 41,78.5"
-        android:strokeWidth="5.2"
-        android:strokeColor="#FAFAF8"
-        android:strokeLineCap="round" />
 
-    <!-- Top-right optical arrow head on lime arc -->
-    <path
-        android:pathData="M62,24 L69,30 L61,34"
-        android:strokeWidth="4.4"
-        android:strokeColor="#C8F135"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-
-    <!-- Sculptural geometric "A" glyph above the scanline -->
-    <path
-        android:fillColor="#FAFAF8"
-        android:pathData="M45,35 L54,35 L65,61 L58,61 L55.4,54.2 L43.6,54.2 L41,61 L34.2,61 Z M49.5,41.8 L45.6,50 L53.4,50 Z" />
-
-    <!-- Laser scanline bar slicing through center (live OCR -> translate) -->
+    <!-- Clean compact camera prism bump (safe zone 22..86) -->
     <path
         android:fillColor="#C8F135"
-        android:pathData="M26,56.5 h56 a2.6,2.6 0 0,1 0,5.2 h-56 a2.6,2.6 0 0,1 0,-5.2 z" />
+        android:pathData="M45,25 h18 a5,5 0 0,1 5,5 v9 h-28 v-9 a5,5 0 0,1 5,-5 z" />
 
-    <!-- Translated output bars below the scanline -->
+    <!-- Plump speech-bubble camera body -->
     <path
         android:fillColor="#C8F135"
-        android:pathData="M41,65.5 h26 a2.4,2.4 0 0,1 0,4.8 h-26 a2.4,2.4 0 0,1 0,-4.8 z" />
+        android:pathData="M40,32 h28 a18,18 0 0,1 18,18 v7 a18,18 0 0,1 -18,18 h-28 a18,18 0 0,1 -18,-18 v-7 a18,18 0 0,1 18,-18 z" />
+
+    <!-- Friendly bottom-left speech tail -->
+    <path
+        android:fillColor="#C8F135"
+        android:pathData="M34,71 L27,84 L46,74 Z" />
+
+    <!-- Crisp white outer iris ring -->
     <path
         android:fillColor="#FAFAF8"
-        android:pathData="M47,73 h14 a2,2 0 0,1 0,4 h-14 a2,2 0 0,1 0,-4 z" />
+        android:pathData="M54,53.5 m-14.5,0 a14.5,14.5 0 1,0 29,0 a14.5,14.5 0 1,0 -29,0" />
+
+    <!-- Deep obsidian pupil -->
+    <path
+        android:fillColor="#101114"
+        android:pathData="M54,53.5 m-8.5,0 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0" />
+
+    <!-- Tiny sparkle highlight -->
+    <path
+        android:fillColor="#FAFAF8"
+        android:pathData="M57.5,50 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+
+    <!-- Minimal viewfinder indicator dot -->
+    <path
+        android:fillColor="#101114"
+        android:pathData="M31.5,41.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
 </vector>

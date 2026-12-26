@@ -44,122 +44,83 @@ import com.karuhundeveloper.cameratranslate.ui.theme.TranslateTheme
 import kotlin.math.roundToInt
 
 /**
- * Dribbble-inspired anti-slop brand mark:
- * Deep obsidian lens squircle, subtle optical depth ring, opposing Acid Volt + white
- * aperture arcs (live scan & swap motion), crisp geometric "A" glyph, and a central
- * live laser scanline slicing down into translated bars.
+ * Clean standalone brand mark inspired by sibling app TeddyGuard's silhouette simplicity:
+ * a single plump Acid Volt camera-bubble (no outer cage box) with a small rangefinder
+ * viewfinder bump, bottom-left speech tail, crisp white iris ring, obsidian pupil, and sparkle.
  */
 @Composable
 fun CameraTranslateMark(modifier: Modifier = Modifier) {
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
+        val sx = w / 108f
+        val sy = h / 108f
+        val s = minOf(sx, sy)
+
         val volt = Color(0xFFC8F135)
-        val white = Color(0xFFFAFAF8)
-        val obsidian = Color(0xFF101114)
-        val ringBg = Color(0xFF1A1D23)
+        val ink = Color(0xFF101114)
+        val lensWhite = Color(0xFFFAFAF8)
 
-        // Matte obsidian squircle base
+        // Subtle rounded viewfinder prism bump on top (vintage compact camera silhouette)
         drawRoundRect(
-            color = obsidian,
-            topLeft = Offset.Zero,
-            size = Size(w, h),
-            cornerRadius = CornerRadius(w * 0.24f, w * 0.24f),
+            color = volt,
+            topLeft = Offset(38f * sx, 16f * sy),
+            size = Size(32f * sx, 18f * sy),
+            cornerRadius = CornerRadius(7f * s, 7f * s),
         )
 
-        // Subtle inner lens depth circle
+        // Tiny shutter pill on top-right
+        drawRoundRect(
+            color = ink,
+            topLeft = Offset(74f * sx, 21f * sy),
+            size = Size(10f * sx, 6f * sy),
+            cornerRadius = CornerRadius(3f * s, 3f * s),
+        )
+
+        // Main plump speech-bubble camera body
+        drawRoundRect(
+            color = volt,
+            topLeft = Offset(14f * sx, 26f * sy),
+            size = Size(80f * sx, 56f * sy),
+            cornerRadius = CornerRadius(24f * s, 24f * s),
+        )
+
+        // Soft bottom-left speech bubble tail
+        val tail = Path().apply {
+            moveTo(28f * sx, 76f * sy)
+            lineTo(20f * sx, 94f * sy)
+            lineTo(44f * sx, 80f * sy)
+            close()
+        }
+        drawPath(path = tail, color = volt)
+
+        // Crisp subtle ink outline around body + bump for extra pop on light stone paper
+        drawRoundRect(
+            color = Color(0x1F101114),
+            topLeft = Offset(14f * sx, 26f * sy),
+            size = Size(80f * sx, 56f * sy),
+            cornerRadius = CornerRadius(24f * s, 24f * s),
+            style = Stroke(width = 1.6f * s),
+        )
+
+        // Big friendly optical lens ring (centered)
+        val cx = 54f * sx
+        val cy = 54f * sy
+        drawCircle(color = lensWhite, radius = 19.5f * s, center = Offset(cx, cy))
+        drawCircle(color = ink, radius = 11.5f * s, center = Offset(cx, cy))
+
+        // Tiny crisp sparkle glint inside lens pupil
         drawCircle(
-            color = ringBg,
-            radius = w * 0.36f,
-            center = Offset(w * 0.5f, h * 0.5f),
+            color = lensWhite,
+            radius = 3.6f * s,
+            center = Offset(58.5f * sx, 49.2f * sy),
         )
 
-        // Thin hairline rim so the mark separates cleanly on dark backgrounds
-        drawRoundRect(
-            color = Color(0x28FFFFFF),
-            topLeft = Offset(w * 0.01f, w * 0.01f),
-            size = Size(w * 0.98f, h * 0.98f),
-            cornerRadius = CornerRadius(w * 0.235f, w * 0.235f),
-            style = Stroke(width = maxOf(1f, w * 0.018f)),
-        )
-
-        // Dual opposing aperture arcs (top-left Acid Volt, bottom-right crisp white)
-        val arcPad = w * 0.20f
-        val arcSize = Size(w - arcPad * 2f, h - arcPad * 2f)
-        val arcStroke = Stroke(width = w * 0.062f, cap = StrokeCap.Round)
-        drawArc(
-            color = volt,
-            startAngle = 192f,
-            sweepAngle = 104f,
-            useCenter = false,
-            topLeft = Offset(arcPad, arcPad),
-            size = arcSize,
-            style = arcStroke,
-        )
-        drawArc(
-            color = white,
-            startAngle = 12f,
-            sweepAngle = 104f,
-            useCenter = false,
-            topLeft = Offset(arcPad, arcPad),
-            size = arcSize,
-            style = arcStroke,
-        )
-
-        // Subtle directional tick at top of Acid Volt arc
-        val arrow = Path().apply {
-            moveTo(w * 0.59f, h * 0.16f)
-            lineTo(w * 0.68f, h * 0.23f)
-            lineTo(w * 0.58f, h * 0.275f)
-        }
-        drawPath(
-            path = arrow,
-            color = volt,
-            style = Stroke(width = w * 0.05f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-        )
-
-        // Geometric "A" source glyph above the laser scanline
-        val aOuter = Path().apply {
-            moveTo(w * 0.44f, h * 0.305f)
-            lineTo(w * 0.535f, h * 0.305f)
-            lineTo(w * 0.64f, h * 0.535f)
-            lineTo(w * 0.56f, h * 0.535f)
-            lineTo(w * 0.532f, h * 0.472f)
-            lineTo(w * 0.432f, h * 0.472f)
-            lineTo(w * 0.405f, h * 0.535f)
-            lineTo(w * 0.33f, h * 0.535f)
-            close()
-        }
-        drawPath(path = aOuter, color = white)
-
-        val aHole = Path().apply {
-            moveTo(w * 0.484f, h * 0.37f)
-            lineTo(w * 0.448f, h * 0.435f)
-            lineTo(w * 0.518f, h * 0.435f)
-            close()
-        }
-        drawPath(path = aHole, color = ringBg)
-
-        // Central Acid Volt laser scanline (live OCR -> translate)
-        drawRoundRect(
-            color = volt,
-            topLeft = Offset(w * 0.22f, h * 0.545f),
-            size = Size(w * 0.56f, h * 0.06f),
-            cornerRadius = CornerRadius(h * 0.03f, h * 0.03f),
-        )
-
-        // Translated output bars beneath the scanline
-        drawRoundRect(
-            color = volt,
-            topLeft = Offset(w * 0.35f, h * 0.648f),
-            size = Size(w * 0.30f, h * 0.052f),
-            cornerRadius = CornerRadius(h * 0.026f, h * 0.026f),
-        )
-        drawRoundRect(
-            color = white,
-            topLeft = Offset(w * 0.415f, h * 0.728f),
-            size = Size(w * 0.17f, h * 0.044f),
-            cornerRadius = CornerRadius(h * 0.022f, h * 0.022f),
+        // Clean minimal side viewfinder dot
+        drawCircle(
+            color = ink,
+            radius = 3.0f * s,
+            center = Offset(26.5f * sx, 38.5f * sy),
         )
     }
 }
