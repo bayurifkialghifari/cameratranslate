@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- Clean compact camera prism bump -->
+  <path fill="#C8F135" d="M38,23 a7,7 0 0,1 7,-7 h18 a7,7 0 0,1 7,7 v11 h-32 z"/>
+  <!-- Shutter pill on top-right -->
+  <rect x="74" y="21" width="10" height="6" rx="3" fill="#101114"/>
+  <!-- Plump speech-bubble camera body -->
+  <rect x="14" y="26" width="80" height="56" rx="24" fill="#C8F135"/>
+  <!-- Friendly bottom-left speech tail -->
+  <path fill="#C8F135" d="M28,76 L20,94 L44,80 Z"/>
+  <!-- Optical lens ring -->
+  <circle cx="54" cy="54" r="19.5" fill="#FAFAF8"/>
+  <!-- Deep obsidian pupil -->
+  <circle cx="54" cy="54" r="11.5" fill="#101114"/>
+  <!-- Sparkle glint -->
+  <circle cx="58.5" cy="49.2" r="3.6" fill="#FAFAF8"/>
+  <!-- Viewfinder dot -->
+  <circle cx="26.5" cy="38.5" r="3" fill="#101114"/>
+</svg>
