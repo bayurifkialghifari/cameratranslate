@@ -113,6 +113,10 @@
     <string name="overlay_no_text">Tidak ada teks terdeteksi di layar</string>
     <string name="overlay_tap_dismiss">Ketuk overlay untuk menutup · geser bubble untuk pindah</string>
     <string name="overlay_stopped">Bubble layar dihentikan</string>
+    <string name="bubble_scan">Pindai</string>
+    <string name="bubble_models">Model</string>
+    <string name="bubble_model_needed_banner">Paket %1$s belum ada — ketuk untuk unduh (~30 MB)</string>
+    <string name="bubble_ready_banner">%1$d ms · %2$d kotak · ketuk kotak untuk salin</string>
 
     <!-- Menu & How it works -->
     <string name="menu_models_fx">Model &amp; Kurs Offline</string>

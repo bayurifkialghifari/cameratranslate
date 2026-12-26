@@ -64,7 +64,10 @@ private enum class LangPickTarget {
 }
 
 @Composable
-fun CameraTranslateRoot(prefs: Prefs) {
+fun CameraTranslateRoot(
+    prefs: Prefs,
+    openModelsTrigger: Int = 0,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -99,6 +102,12 @@ fun CameraTranslateRoot(prefs: Prefs) {
     LaunchedEffect(Unit) {
         val states = translator.refreshModelStates(LangCode.entries)
         AppState.setModelStates(states)
+    }
+
+    LaunchedEffect(openModelsTrigger) {
+        if (openModelsTrigger > 0) {
+            screen = Screen.MODELS_FX
+        }
     }
 
     val cameraPermissionLauncher = rememberLauncherForActivityResult(

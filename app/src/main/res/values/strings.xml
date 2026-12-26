@@ -113,6 +113,10 @@
     <string name="overlay_no_text">No text found on screen</string>
     <string name="overlay_tap_dismiss">Tap overlay to clear · drag bubble to move</string>
     <string name="overlay_stopped">Floating bubble stopped</string>
+    <string name="bubble_scan">Scan</string>
+    <string name="bubble_models">Models</string>
+    <string name="bubble_model_needed_banner">%1$s pack missing — tap here to download (~30 MB)</string>
+    <string name="bubble_ready_banner">%1$d ms · %2$d boxes · tap box to copy</string>
 
     <!-- Menu & How it works -->
     <string name="menu_models_fx">Models &amp; Offline FX</string>
