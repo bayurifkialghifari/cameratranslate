@@ -6,8 +6,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.0"
-val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "100").toInt()
+val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.2"
+val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "102").toInt()
 
 android {
     namespace = "com.karuhundeveloper.cameratranslate"

@@ -4,6 +4,19 @@ All notable changes to **CameraTranslate** (`com.karuhundeveloper.cameratranslat
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-26
+
+### Fixed
+- **Floating Bubble translation quality & honesty:**
+  - Disabled camera moiré blur on crisp digital `MediaProjection` screenshots (`isDigitalCapture = true`) so OCR accuracy improves significantly.
+  - Added pure-Kotlin `TextCleaner` (with JVM tests) to join soft OCR line breaks cleanly before NMT (`JA`/`ZH` joined without spaces, Latin de-hyphenated) and skip status-bar clock/speed/battery noise on screenshots.
+  - Moved screenshot capture, downscaling (`max 1280 px`), and pipeline execution off the main thread onto `Dispatchers.Default`, and cached the last frame so re-scanning a static screen works reliably.
+  - Re-checked local ML Kit model state whenever cache is not `READY` so the running bubble picks up newly downloaded packs immediately.
+- **Floating Bubble UX:**
+  - Added Acid Volt / Amber live status dot on the bubble corner, edge snapping after drag, and a long-press quick menu (`Scan`, `Swap`, `Standard/Manga`, `Models`, `Close`).
+  - Added tap-to-inspect dark card with **Copy** button and an honest amber `Model needed` banner that opens **Models & Offline FX** directly when tapped.
+  - Multi-line paragraphs now left-align inside overlay cards while short labels/prices stay centered.
+
 ## [0.1.1] - 2026-12-26
 
 ### Changed
