@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CameraTranslate</string>
+    <string name="brand_tagline">OFFLINE · ON-DEVICE</string>
+    <string name="brand_subtitle">Live camera &amp; screen translation with instant local price and unit conversion — zero cloud APIs.</string>
+
+    <!-- Actions & Top Bar -->
+    <string name="github">GitHub</string>
+    <string name="help">How it works</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="reset">Reset</string>
+    <string name="clear">Clear</string>
+    <string name="download">Download</string>
+    <string name="delete">Delete</string>
+
+    <!-- Home Cards -->
+    <string name="action_camera">Live Camera</string>
+    <string name="action_camera_desc">AR overlay, prices &amp; manga</string>
+    <string name="action_bubble">Screen Bubble</string>
+    <string name="action_bubble_desc">Translate inside other apps</string>
+    <string name="action_bubble_active">Bubble Active</string>
+    <string name="action_bubble_stop">Tap to stop overlay</string>
+
+    <!-- Modes -->
+    <string name="mode_standard">Standard</string>
+    <string name="mode_manga">Manga</string>
+    <string name="mode_screen">Screen</string>
+    <string name="mode_meta_standard">Flat menus, receipts, labels &amp; signs · %1$s → %2$s</string>
+    <string name="mode_meta_manga">Vertical RTL CJK speech-bubble grouping · %1$s → %2$s</string>
+    <string name="mode_meta_screen">De-moiré smoothing for TV, monitor &amp; game text · %1$s → %2$s</string>
+
+    <!-- Home Bottom Card -->
+    <string name="card_models_fx">Models &amp; Offline FX</string>
+    <string name="card_offline_ready">Offline ready · %1$s → %2$s · %3$d/%4$d packs</string>
+    <string name="card_model_needed">Download %1$s pack (~30 MB) · FX ready offline</string>
+    <string name="card_fx_only">Currency %1$s · Unit convert %2$s</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+
+    <!-- Live Camera -->
+    <string name="live_title">Live Translate</string>
+    <string name="offline_ready_badge">OFFLINE READY</string>
+    <string name="ocr_only_badge">FX + OCR ONLY</string>
+    <string name="model_missing_banner">Offline translation model for %1$s → %2$s is not downloaded yet. Live OCR and price/unit conversion are active.</string>
+    <string name="download_now">Get pack</string>
+    <string name="freeze">Freeze</string>
+    <string name="resume">Live</string>
+    <string name="torch">Torch</string>
+    <string name="swap_languages">Swap languages</string>
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_body">CameraTranslate processes frames locally on this device to read text, convert prices, and render AR overlays. Frames never leave your phone.</string>
+    <string name="grant_permission">Allow Camera</string>
+    <string name="live_stats_fmt">%1$d ms · %2$s Hz · %3$d boxes</string>
+    <string name="tap_box_hint">Tap any overlay to inspect or copy</string>
+
+    <!-- Box Inspector -->
+    <string name="inspector_title">Detected Block</string>
+    <string name="inspector_original">Original</string>
+    <string name="inspector_translated">Translated</string>
+    <string name="inspector_conversions">Local Conversions</string>
+    <string name="inspector_copy_translated">Copy translated</string>
+    <string name="inspector_copy_original">Copy original</string>
+    <string name="inspector_model_missing">No offline NMT pack yet — showing OCR text and converted values.</string>
+
+    <!-- Models & FX Screen -->
+    <string name="models_fx_title">Models &amp; Offline FX</string>
+    <string name="section_languages">Language Pair &amp; Offline Packs</string>
+    <string name="section_languages_hint">OCR v2 is bundled in the APK (Latin, JP, KO, ZH, Devanagari). Each NMT pack (~30 MB) downloads once and runs offline forever.</string>
+    <string name="source_language">Source</string>
+    <string name="target_language">Target</string>
+    <string name="pack_ready">Ready offline</string>
+    <string name="pack_missing">Not downloaded</string>
+    <string name="pack_downloading">Downloading…</string>
+    <string name="pack_bundled">Bundled (EN hub)</string>
+    <string name="section_fx">Offline Currency &amp; Units</string>
+    <string name="toggle_currency">Auto-convert prices on screen</string>
+    <string name="toggle_units">Auto-convert units (°F, lb, oz, mi, ft, gal)</string>
+    <string name="toggle_inpaint">Inpaint background behind text</string>
+    <string name="target_currency_label">Target currency</string>
+    <string name="fx_updated_label">Rates source: %1$s</string>
+    <string name="fx_seed_source">Built-in offline reference (2026)</string>
+    <string name="fx_manual_source">Custom / edited offline</string>
+    <string name="refresh_rates">Refresh rates</string>
+    <string name="refreshing_rates">Refreshing…</string>
+    <string name="rates_updated_toast">Offline FX table updated</string>
+    <string name="rates_failed_toast">Offline — keeping saved rates</string>
+    <string name="edit_rate_title">Edit %1$s → %2$s rate</string>
+    <string name="edit_rate_hint">1 %1$s equals how many %2$s?</string>
+    <string name="reset_rates">Reset default rates</string>
+
+    <!-- History -->
+    <string name="history_title">Session Log</string>
+    <string name="history_subtitle">Memory-only ring buffer (max 50). Cleared when app exits.</string>
+    <string name="history_empty">No captured translations yet. Freeze a frame or tap a block in Live Camera.</string>
+    <string name="history_clear_title">Clear session log?</string>
+    <string name="history_clear_body">Removes all in-memory snapshots from this session.</string>
+
+    <!-- Floating Overlay -->
+    <string name="overlay_permission_title">Display over other apps</string>
+    <string name="overlay_permission_body">Enable the overlay permission so the floating translate bubble can stay on top of games, browsers, or e-books.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="overlay_notif_channel">Floating Screen Translate</string>
+    <string name="overlay_notif_title">CameraTranslate Bubble Active</string>
+    <string name="overlay_notif_body">Tap the floating button to translate your screen locally.</string>
+    <string name="overlay_notif_stop">Stop</string>
+    <string name="overlay_scanning">Scanning locally…</string>
+    <string name="overlay_no_text">No text found on screen</string>
+    <string name="overlay_tap_dismiss">Tap overlay to clear · drag bubble to move</string>
+    <string name="overlay_stopped">Floating bubble stopped</string>
+
+    <!-- Menu & How it works -->
+    <string name="menu_models_fx">Models &amp; Offline FX</string>
+    <string name="menu_history">Session Log (%1$d)</string>
+    <string name="menu_how_it_works">How it works</string>
+    <string name="menu_github">Open GitHub repository</string>
+    <string name="menu_version">CameraTranslate v%1$s</string>
+
+    <string name="help_title">How it works</string>
+    <string name="help_stage_1_title">1. Throttled Frame Capture</string>
+    <string name="help_stage_1_body">CameraX uses STRATEGY_KEEP_ONLY_LATEST and runs OCR every 250–300 ms so the camera preview stays smooth without overheating.</string>
+    <string name="help_stage_2_title">2. Bundled Offline OCR v2</string>
+    <string name="help_stage_2_body">Latin, Japanese, Korean, Chinese, and Devanagari models are statically packaged inside the APK — instant Airplane-Mode scanning.</string>
+    <string name="help_stage_3_title">3. Local NMT + Price/Unit Engine</string>
+    <string name="help_stage_3_body">On-device translation runs in tens of milliseconds without paid APIs. Prices (¥, $, €, ₩…) and units (°F, lb, mi…) convert locally even before downloading any pack.</string>
+    <string name="help_stage_4_title">4. Anti-Flicker Inpainting Overlay</string>
+    <string name="help_stage_4_body">IoU box tracking reuses cached translations, gyroscope stabilization shifts cards smoothly between OCR ticks, and edge-ring sampling matches the background color.</string>
+    <string name="help_honest_note">Honest note: On-device NMT packs (~30 MB each) need a one-time download. Zero images or text ever leave your device.</string>
+
+    <!-- Language Picker -->
+    <string name="pick_source_title">Source language</string>
+    <string name="pick_target_title">Target language</string>
+    <string name="lang_ja">Japanese (日本語)</string>
+    <string name="lang_en">English</string>
+    <string name="lang_id">Indonesian (Bahasa)</string>
+    <string name="lang_ko">Korean (한국어)</string>
+    <string name="lang_zh">Chinese (中文)</string>
+    <string name="lang_hi">Hindi (हिन्दी)</string>
+    <string name="lang_fr">French (Français)</string>
+    <string name="lang_de">German (Deutsch)</string>
+    <string name="lang_es">Spanish (Español)</string>
+    <string name="lang_th">Thai (ไทย)</string>
+    <string name="lang_vi">Vietnamese (Tiếng Việt)</string>
+</resources>

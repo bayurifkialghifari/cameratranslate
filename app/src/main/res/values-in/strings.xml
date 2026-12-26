@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CameraTranslate</string>
+    <string name="brand_tagline">OFFLINE · LOKAL</string>
+    <string name="brand_subtitle">Terjemahan kamera &amp; layar real-time dengan konversi harga dan satuan otomatis — tanpa API berbayar.</string>
+
+    <!-- Actions & Top Bar -->
+    <string name="github">GitHub</string>
+    <string name="help">Cara kerja</string>
+    <string name="menu">Menu</string>
+    <string name="back">Kembali</string>
+    <string name="close">Tutup</string>
+    <string name="copy">Salin</string>
+    <string name="copied">Disalin ke papan klip</string>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="reset">Reset</string>
+    <string name="clear">Hapus</string>
+    <string name="download">Unduh</string>
+    <string name="delete">Hapus</string>
+
+    <!-- Home Cards -->
+    <string name="action_camera">Kamera Live</string>
+    <string name="action_camera_desc">AR overlay, harga &amp; manga</string>
+    <string name="action_bubble">Bubble Layar</string>
+    <string name="action_bubble_desc">Terjemahkan di dalam app lain</string>
+    <string name="action_bubble_active">Bubble Aktif</string>
+    <string name="action_bubble_stop">Ketuk untuk matikan overlay</string>
+
+    <!-- Modes -->
+    <string name="mode_standard">Standar</string>
+    <string name="mode_manga">Manga</string>
+    <string name="mode_screen">Layar</string>
+    <string name="mode_meta_standard">Menu datar, struk, label &amp; rambu · %1$s → %2$s</string>
+    <string name="mode_meta_manga">Penggabungan kolom vertikal RTL CJK · %1$s → %2$s</string>
+    <string name="mode_meta_screen">De-moiré halus untuk TV, monitor &amp; game · %1$s → %2$s</string>
+
+    <!-- Home Bottom Card -->
+    <string name="card_models_fx">Model &amp; Kurs Offline</string>
+    <string name="card_offline_ready">Siap offline · %1$s → %2$s · %3$d/%4$d paket</string>
+    <string name="card_model_needed">Unduh paket %1$s (~30 MB) · Kurs siap offline</string>
+    <string name="card_fx_only">Mata uang %1$s · Konversi satuan %2$s</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+
+    <!-- Live Camera -->
+    <string name="live_title">Terjemahan Live</string>
+    <string name="offline_ready_badge">SIAP OFFLINE</string>
+    <string name="ocr_only_badge">FX + OCR SAJA</string>
+    <string name="model_missing_banner">Model terjemahan offline %1$s → %2$s belum diunduh. OCR dan konversi harga/satuan tetap jalan live.</string>
+    <string name="download_now">Unduh paket</string>
+    <string name="freeze">Bekukan</string>
+    <string name="resume">Live</string>
+    <string name="torch">Lampu</string>
+    <string name="swap_languages">Tukar bahasa</string>
+    <string name="camera_permission_title">Izin kamera diperlukan</string>
+    <string name="camera_permission_body">CameraTranslate memproses frame secara lokal di perangkat ini untuk membaca teks, mengonversi harga, dan menampilkan overlay AR. Frame tidak pernah keluar dari HP.</string>
+    <string name="grant_permission">Izinkan Kamera</string>
+    <string name="live_stats_fmt">%1$d ms · %2$s Hz · %3$d kotak</string>
+    <string name="tap_box_hint">Ketuk overlay mana pun untuk detail atau salin</string>
+
+    <!-- Box Inspector -->
+    <string name="inspector_title">Blok Terdeteksi</string>
+    <string name="inspector_original">Asli</string>
+    <string name="inspector_translated">Terjemahan</string>
+    <string name="inspector_conversions">Konversi Lokal</string>
+    <string name="inspector_copy_translated">Salin terjemahan</string>
+    <string name="inspector_copy_original">Salin teks asli</string>
+    <string name="inspector_model_missing">Paket NMT offline belum tersedia — menampilkan teks OCR dan konversi nilai.</string>
+
+    <!-- Models & FX Screen -->
+    <string name="models_fx_title">Model &amp; Kurs Offline</string>
+    <string name="section_languages">Pasangan Bahasa &amp; Paket Offline</string>
+    <string name="section_languages_hint">OCR v2 sudah tertanam di APK (Latin, JP, KO, ZH, Devanagari). Setiap paket NMT (~30 MB) diunduh sekali dan jalan offline selamanya.</string>
+    <string name="source_language">Sumber</string>
+    <string name="target_language">Target</string>
+    <string name="pack_ready">Siap offline</string>
+    <string name="pack_missing">Belum diunduh</string>
+    <string name="pack_downloading">Mengunduh…</string>
+    <string name="pack_bundled">Bawaan (hub EN)</string>
+    <string name="section_fx">Kurs &amp; Satuan Offline</string>
+    <string name="toggle_currency">Otomatis konversi harga di layar</string>
+    <string name="toggle_units">Otomatis konversi satuan (°F, lb, oz, mi, ft, gal)</string>
+    <string name="toggle_inpaint">Tutup latar teks asli (inpainting)</string>
+    <string name="target_currency_label">Mata uang tujuan</string>
+    <string name="fx_updated_label">Sumber kurs: %1$s</string>
+    <string name="fx_seed_source">Referensi offline bawaan (2026)</string>
+    <string name="fx_manual_source">Kurs kustom offline</string>
+    <string name="refresh_rates">Perbarui kurs</string>
+    <string name="refreshing_rates">Memperbarui…</string>
+    <string name="rates_updated_toast">Tabel kurs offline diperbarui</string>
+    <string name="rates_failed_toast">Offline — tetap memakai kurs tersimpan</string>
+    <string name="edit_rate_title">Ubah kurs %1$s → %2$s</string>
+    <string name="edit_rate_hint">1 %1$s sama dengan berapa %2$s?</string>
+    <string name="reset_rates">Reset kurs bawaan</string>
+
+    <!-- History -->
+    <string name="history_title">Log Sesi</string>
+    <string name="history_subtitle">Hanya tersimpan di memori (maks 50). Hilang saat app ditutup.</string>
+    <string name="history_empty">Belum ada tangkapan. Bekukan frame atau ketuk blok di Kamera Live.</string>
+    <string name="history_clear_title">Hapus log sesi?</string>
+    <string name="history_clear_body">Menghapus semua snapshot di memori dari sesi ini.</string>
+
+    <!-- Floating Overlay -->
+    <string name="overlay_permission_title">Tampilkan di atas aplikasi lain</string>
+    <string name="overlay_permission_body">Aktifkan izin overlay agar tombol terjemah melayang bisa tampil di atas game, browser, atau e-book.</string>
+    <string name="open_settings">Buka pengaturan</string>
+    <string name="overlay_notif_channel">Terjemah Layar Melayang</string>
+    <string name="overlay_notif_title">Bubble CameraTranslate Aktif</string>
+    <string name="overlay_notif_body">Ketuk tombol melayang untuk menerjemahkan layar secara lokal.</string>
+    <string name="overlay_notif_stop">Stop</string>
+    <string name="overlay_scanning">Memindai lokal…</string>
+    <string name="overlay_no_text">Tidak ada teks terdeteksi di layar</string>
+    <string name="overlay_tap_dismiss">Ketuk overlay untuk menutup · geser bubble untuk pindah</string>
+    <string name="overlay_stopped">Bubble layar dihentikan</string>
+
+    <!-- Menu & How it works -->
+    <string name="menu_models_fx">Model &amp; Kurs Offline</string>
+    <string name="menu_history">Log Sesi (%1$d)</string>
+    <string name="menu_how_it_works">Cara kerja</string>
+    <string name="menu_github">Buka repositori GitHub</string>
+    <string name="menu_version">CameraTranslate v%1$s</string>
+
+    <string name="help_title">Cara kerja</string>
+    <string name="help_stage_1_title">1. Ambil Frame Terbatas</string>
+    <string name="help_stage_1_body">CameraX memakai STRATEGY_KEEP_ONLY_LATEST dan menjalankan OCR tiap 250–300 ms agar preview tetap mulus tanpa bikin HP panas.</string>
+    <string name="help_stage_2_title">2. OCR v2 Offline Bawaan</string>
+    <string name="help_stage_2_body">Model Latin, Jepang, Korea, Mandarin, dan Devanagari tertanam langsung di APK — langsung jalan di Mode Pesawat.</string>
+    <string name="help_stage_3_title">3. NMT Lokal + Konversi Harga/Satuan</string>
+    <string name="help_stage_3_body">Terjemahan on-device hanya butuh puluhan milidetik tanpa API berbayar. Harga (¥, $, €, ₩…) dan satuan (°F, lb, mi…) langsung terkonversi bahkan sebelum unduh paket.</string>
+    <string name="help_stage_4_title">4. Overlay Inpainting Anti-Kedip</string>
+    <string name="help_stage_4_body">IoU tracking memakai ulang terjemahan yang sudah ada, gyroscope menstabilkan posisi di jeda frame, dan sampling warna pinggiran menutup teks asli.</string>
+    <string name="help_honest_note">Catatan jujur: Paket NMT on-device (~30 MB) perlu diunduh sekali. Tidak ada gambar atau teks yang pernah keluar dari HP.</string>
+
+    <!-- Language Picker -->
+    <string name="pick_source_title">Bahasa sumber</string>
+    <string name="pick_target_title">Bahasa target</string>
+    <string name="lang_ja">Jepang (日本語)</string>
+    <string name="lang_en">Inggris (English)</string>
+    <string name="lang_id">Indonesia (Bahasa)</string>
+    <string name="lang_ko">Korea (한국어)</string>
+    <string name="lang_zh">Mandarin (中文)</string>
+    <string name="lang_hi">Hindi (हिन्दी)</string>
+    <string name="lang_fr">Prancis (Français)</string>
+    <string name="lang_de">Jerman (Deutsch)</string>
+    <string name="lang_es">Spanyol (Español)</string>
+    <string name="lang_th">Thai (ไทย)</string>
+    <string name="lang_vi">Vietnam (Tiếng Việt)</string>
+</resources>
